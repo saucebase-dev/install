@@ -41,6 +41,12 @@ If `install.saucebase.dev` is unreachable, use the raw script directly:
 curl -fsSL https://raw.githubusercontent.com/saucebase-dev/install/main/install.sh | bash -s -- my-app
 ```
 
+On Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/saucebase-dev/install/main/install.ps1 | iex
+```
+
 ## Hosting
 
 This repo publishes to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
