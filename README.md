@@ -35,10 +35,10 @@ saucebase new my-app
 
 ## Fallback URL
 
-Until `install.saucebase.dev` DNS is wired up, use the raw script directly:
+If `install.saucebase.dev` is unreachable, use the raw script directly:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/saucebase/install/main/install.sh | bash -s -- my-app
+curl -fsSL https://raw.githubusercontent.com/saucebase-dev/install/main/install.sh | bash -s -- my-app
 ```
 
 ## Hosting
