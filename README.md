@@ -26,7 +26,7 @@ irm https://install.saucebase.dev/install.ps1 | iex
 PHP and Composer are the only tools it touches globally — everything else
 (Docker services, database, modules) is handled per-project by the CLI.
 
-Already have PHP and Composer? Skip the script entirely:
+Already have PHP 8.4+ and Composer? Skip the script entirely:
 
 ```sh
 composer global require saucebase/installer
