@@ -19,14 +19,14 @@ irm https://install.saucebase.dev/install.ps1 | iex
 
 ## What it does
 
-1. Installs **PHP + Composer** via [php.new](https://php.new) if they aren't already present.
+1. Installs **PHP + Composer** via [php.new](https://php.new) if they aren't already present, or if PHP is older than 8.4.
 2. Installs the global **`saucebase`** CLI (`composer global require saucebase/installer`).
 3. Runs **`saucebase new`** to scaffold and configure your app.
 
 PHP and Composer are the only tools it touches globally — everything else
 (Docker services, database, modules) is handled per-project by the CLI.
 
-Already have PHP and Composer? Skip the script entirely:
+Already have PHP 8.4+ and Composer? Skip the script entirely:
 
 ```sh
 composer global require saucebase/installer

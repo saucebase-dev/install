@@ -11,10 +11,15 @@ set -e
 # php.new one-liners are kept in sync with the CLI's own prerequisite hints:
 # packages/installer/src/Console/Commands/NewCommand.php -> displayPrerequisiteHints()
 
-if command -v php >/dev/null 2>&1 && command -v composer >/dev/null 2>&1; then
-    echo "PHP and Composer already present — skipping php.new."
+# Saucebase needs PHP 8.4+ (saucebase/installer and saucebase/core require "php": "^8.4").
+php_ok() {
+    command -v php >/dev/null 2>&1 && php -r 'exit(PHP_VERSION_ID >= 80400 ? 0 : 1);' >/dev/null 2>&1
+}
+
+if php_ok && command -v composer >/dev/null 2>&1; then
+    echo "PHP 8.4+ and Composer already present — skipping php.new."
 else
-    echo "Installing PHP and Composer via php.new..."
+    echo "Installing PHP 8.4+ and Composer via php.new..."
     case "$(uname -s)" in
         Darwin) /bin/bash -c "$(curl -fsSL https://php.new/install/mac)" ;;
         *)      /bin/bash -c "$(curl -fsSL https://php.new/install/linux)" ;;
@@ -26,6 +31,12 @@ else
     if [ -d "$HOME/.config/herd-lite/bin" ]; then
         export PATH="$HOME/.config/herd-lite/bin:$PATH"
     fi
+fi
+
+if ! php_ok; then
+    echo "Saucebase needs PHP 8.4+, but \`php\` is $(php -r 'echo PHP_VERSION;' 2>/dev/null || echo 'missing')." >&2
+    echo "Put PHP 8.4+ first on your PATH (php.new installs it in ~/.config/herd-lite/bin), then re-run." >&2
+    exit 1
 fi
 
 echo "Installing the Saucebase CLI..."
